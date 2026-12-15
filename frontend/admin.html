@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PARFUM STUDIO — Panel de Control</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-white: #ffffff;
+      --bg-main: #FFFFFF;
+      --bg-soft: #F8F9FA;
+      --c-light: #EEEEEE;
+      --c-border: #DEDEDE;
+      --c-coral: #FF4949;
+      --c-red: #C10000;
+      --c-red-subtle: #FFEAEA;
+      --text-dark: #121214;
+      --text-muted: #6b6b76;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --transition: all 0.22s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-white: #181818;
+      --bg-main: #121212;
+      --bg-soft: #1A1A1A;
+      --c-light: #1A1A1A;
+      --c-border: #2A2A2A;
+      --c-coral: #FF5252;
+      --c-red: #D32F2F;
+      --c-red-subtle: rgba(211, 47, 47, 0.15);
+      --text-dark: #F5F5F5;
+      --text-muted: #AAAAAA;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--c-light);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    header {
+      background: var(--bg-white);
+      border-bottom: 2px solid var(--c-border);
+      padding: 1.2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .brand-logo {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand-logo::before {
+      content: '';
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background: var(--c-red);
+      border-radius: 50%;
+    }
+    .badge-admin {
+      background: var(--c-light);
+      border: 1px solid var(--c-border);
+      color: var(--c-red);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .nav-actions { display: flex; gap: 0.8rem; align-items: center; }
+    
+    .nav-search-btn {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--c-border);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--c-red);
+      transition: var(--transition);
+    }
+    .nav-search-btn:hover {
+      background: var(--c-red-subtle);
+      border-color: var(--c-coral);
+    }
+    .ui-icon {
+      width: 18px;
+      height: 18px;
+      stroke: var(--c-red);
+      stroke-width: 2.2px;
+      fill: none;
+    }
+
+    .btn-outline {
+      background: var(--bg-white);
+      border: 1.5px solid var(--c-border);
+      color: var(--text-dark);
+      padding: 0.55rem 1.1rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .btn-outline:hover { border-color: var(--c-red); color: var(--c-red); }
+
+    main {
+      max-width: 1240px;
+      margin: 2.5rem auto 4rem;
+      padding: 0 1.5rem;
+      width: 100%;
+      flex-grow: 1;
+    }
+
+    #seccion-login {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 60vh;
+    }
+    .login-card {
+      background: var(--bg-white);
+      border: 2px solid var(--c-border);
+      border-radius: 6px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+    .login-card h2 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .login-card p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 1.8rem;
+    }
+    .input-field {
+      width: 100%;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--c-border);
+      border-radius: 4px;
+      padding: 0.8rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      outline: none;
+      margin-bottom: 1.2rem;
+      transition: var(--transition);
+    }
+    .input-field:focus {
+      background: var(--bg-white);
+      border-color: var(--c-coral);
+      box-shadow: 0 0 0 3px rgba(255, 73, 73, 0.12);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--c-red);
+      color: #fff;
+      border: none;
+      padding: 0.85rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: var(--transition);
+    }
+    .btn-primary:hover { background: var(--c-coral); }
+
+    .msg-error {
+      background: #ffebeb;
+      border: 1px solid #ffd1d1;
+      color: var(--c-red);
+      padding: 0.7rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    #seccion-panel { display: none; }
+    .panel-grid {
+      display: grid;
+      grid-template-columns: 430px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .panel-box {
+      background: var(--bg-white);
+      border: 1.5px solid var(--c-border);
+      border-radius: 6px;
+      padding: 1.8rem;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+    .panel-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--c-border);
+    }
+
+    .form-group { margin-bottom: 0.9rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-dark);
+      margin-bottom: 0.35rem;
+    }
+    .field-hint {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: -0.8rem;
+      margin-bottom: 0.9rem;
+    }
+    textarea.input-field {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--bg-soft);
+      padding: 0.8rem 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--c-border);
+      margin-bottom: 1.2rem;
+      cursor: pointer;
+    }
+    .checkbox-group input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--c-red);
+      cursor: pointer;
+    }
+    .checkbox-group span {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .preview-header {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--c-red);
+      margin-bottom: 0.4rem;
+    }
+    .preview-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+    .preview-card {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      border-radius: 8px;
+      border: 2px solid var(--c-border);
+      background: var(--bg-soft);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .preview-card img {
+      width: 100%;
+      height: 60px;
+      object-fit: contain;
+      background: #fff;
+    }
+    .preview-card-controls {
+      display: flex;
+      width: 100%;
+      height: 30px;
+      background: #1A1A1E;
+    }
+    .preview-ctrl-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .preview-ctrl-btn:hover { background: var(--c-red); }
+    .preview-ctrl-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .badge-cover-order {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      background: var(--c-red);
+      color: #fff;
+      font-size: 0.58rem;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .table-responsive { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th {
+      font-family: var(--font-display);
+      text-align: left;
+      padding: 0.8rem;
+      border-bottom: 2px solid var(--c-border);
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+    }
+    td { padding: 0.9rem 0.8rem; border-bottom: 1px solid var(--c-border); vertical-align: middle; }
+    .td-img-wrapper { position: relative; width: 50px; height: 50px; }
+    .td-img { width: 50px; height: 50px; border-radius: 4px; object-fit: contain; background: #FFFFFF; }
+    .td-img-count {
+      position: absolute; bottom: -4px; right: -4px;
+      background: var(--c-red); color: #fff; font-size: 0.65rem;
+      font-weight: 700; padding: 1px 4px; border-radius: 10px;
+    }
+    .td-title { font-weight: 700; color: var(--text-dark); }
+    .td-family { color: var(--c-coral); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
+    .td-tipo-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: #FFEAEA;
+      color: var(--c-red);
+      padding: 1px 6px;
+      border-radius: 10px;
+      margin-left: 0.3rem;
+      text-transform: uppercase;
+    }
+    .td-hero-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: #E8F5E9;
+      color: #2E7D32;
+      padding: 1px 6px;
+      border-radius: 10px;
+      margin-left: 0.3rem;
+      text-transform: uppercase;
+    }
+    .td-stock-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 10px;
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+    .stock-en { background: #E3F2FD; color: #1565C0; }
+    .stock-pocas { background: #FFF3E0; color: #E65100; }
+    .stock-sin { background: #FFEBEE; color: #C62828; }
+
+    .td-badges { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+    .td-price { font-weight: 800; color: var(--c-red); font-size: 0.95rem; }
+    .table-actions { display: flex; gap: 0.4rem; }
+    .btn-action {
+      background: transparent; border: 1px solid var(--c-border);
+      padding: 0.4rem 0.6rem; border-radius: 4px; cursor: pointer;
+      font-size: 0.78rem; font-weight: 600; transition: var(--transition);
+      color: var(--text-dark);
+    }
+    .btn-edit { color: var(--text-dark); }
+    .btn-edit:hover { background: var(--text-dark); color: var(--bg-white); border-color: var(--text-dark); }
+    .btn-delete { color: var(--c-coral); }
+    .btn-delete:hover { background: var(--c-red-subtle); border-color: var(--c-red); color: var(--c-red); }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-content {
+      background: var(--bg-white);
+      color: var(--text-dark);
+      border-radius: 8px;
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2rem;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+      position: relative;
+      transition: background-color 0.3s ease;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.4rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--c-border);
+    }
+    .modal-header h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    .modal-close {
+      background: transparent;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .modal-close:hover { color: var(--c-red); }
+
+    @media (max-width: 860px) {
+      .panel-grid { grid-template-columns: 1fr; }
+      header { padding: 1rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div style="display: flex; align-items: center; gap: 0.8rem;">
+      <span class="badge-admin">Admin</span>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-search-btn" id="theme-toggle-btn" title="Cambiar modo visual" onclick="alternarTemaVisual()">
+        <svg class="ui-icon" id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <a href="index.html" class="btn-outline">Ver Tienda</a>
+      <button id="btn-cerrar-sesion" class="btn-outline" style="display: none;" onclick="cerrarSesion()">Salir</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="seccion-login">
+      <div class="login-card">
+        <h2>Panel de Gestión</h2>
+        <p>Ingresá la contraseña maestra para administrar el catálogo.</p>
+        <input type="password" id="clave-admin" class="input-field" placeholder="••••••••••••" onkeydown="if(event.key === 'Enter') loginAdmin()">
+        <button class="btn-primary" onclick="loginAdmin()">Ingresar</button>
+        <div id="login-error" class="msg-error"></div>
+      </div>
+    </section>
+
+    <section id="seccion-panel">
+      <div class="panel-grid">
+        
+        <!-- Formulario Crear Nuevo Perfume -->
+        <div class="panel-box">
+          <h3>Nuevo Perfume</h3>
+          <form id="form-nuevo-perfume" onsubmit="crearPerfume(event)">
+            <div class="form-group">
+              <label>Nombre</label>
+              <input type="text" id="prod-nombre" class="input-field" required placeholder="Ej: Erba Pura">
+            </div>
+
+            <div class="form-group">
+              <label>Tipo de Perfume</label>
+              <select id="prod-tipo" class="input-field" required>
+                <option value="Diseñador">Diseñador</option>
+                <option value="Árabe">Árabe</option>
+                <option value="Nicho">Nicho / Autor</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Stock Disponible (Cantidad numérica)</label>
+              <input type="number" id="prod-stock" class="input-field" min="0" value="10" required placeholder="Ej: 5">
+              <span class="field-hint">Si ponés 0, aparecerá como Sin Stock automáticamente.</span>
+            </div>
+
+            <div class="form-group">
+              <label>Familia Olfativa</label>
+              <select id="prod-familia" class="input-field" required>
+                <option value="Cítrico / Acuático">Cítrico / Acuático</option>
+                <option value="Oriental / Especiado">Oriental / Especiado</option>
+                <option value="Amaderado">Amaderado</option>
+                <option value="Floral">Floral</option>
+                <option value="Gourmand">Gourmand</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Género / Destino</label>
+              <select id="prod-genero" class="input-field" required>
+                <option value="Unisex">Unisex</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Femenino">Femenino</option>
+              </select>
+            </div>
+
+            <!-- Épocas del Año (Multiselección con Checkboxes) -->
+            <div class="form-group">
+              <label>Épocas del año aptas (Podes marcar varias)</label>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; background: var(--bg-soft); padding: 0.8rem; border-radius: 6px; border: 1px solid var(--c-border); margin-bottom: 0.9rem;">
+                <label style="font-weight: 500; font-size: 0.85rem; display: flex; align-items: center; gap: 0.3rem; text-transform: none; cursor: pointer;">
+                  <input type="checkbox" name="epocas-crear" value="Verano"> Verano
+                </label>
+                <label style="font-weight: 500; font-size: 0.85rem; display: flex; align-items: center; gap: 0.3rem; text-transform: none; cursor: pointer;">
+                  <input type="checkbox" name="epocas-crear" value="Otoño"> Otoño
+                </label>
+                <label style="font-weight: 500; font-size: 0.85rem; display: flex; align-items: center; gap: 0.3rem; text-transform: none; cursor: pointer;">
+                  <input type="checkbox" name="epocas-crear" value="Primavera"> Primavera
+                </label>
+                <label style="font-weight: 500; font-size: 0.85rem; display: flex; align-items: center; gap: 0.3rem; text-transform: none; cursor: pointer;">
+                  <input type="checkbox" name="epocas-crear" value="Invierno"> Invierno
+                </label>
+              </div>
+            </div>
+
+            <!-- Momento / Ocasión -->
+            <div class="form-group">
+              <label>Momento / Ocasión</label>
+              <select id="prod-momento" class="input-field" required>
+                <option value="Versátil">Versátil (Día y Noche)</option>
+                <option value="Día">Día (Fresco / Luminoso)</option>
+                <option value="Noche">Noche (Intenso / Cálido)</option>
+                <option value="Cita / Evento">Cita / Evento Especial</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Precio ($)</label>
+              <input type="number" id="prod-precio" step="0.01" class="input-field" required placeholder="45000">
+            </div>
+
+            <label class="checkbox-group">
+              <input type="checkbox" id="prod-hero">
+              <span>🚀 Mostrar foto de este perfume en el Carrusel del Hero</span>
+            </label>
+
+            <div class="form-group">
+              <label>Notas de Salida (Opcional)</label>
+              <input type="text" id="prod-salida" class="input-field" placeholder="Ej: Naranja siciliana, Bergamota">
+            </div>
+
+            <div class="form-group">
+              <label>Notas de Corazón (Opcional)</label>
+              <input type="text" id="prod-corazon" class="input-field" placeholder="Ej: Frutas mediterráneas">
+            </div>
+
+            <div class="form-group">
+              <label>Notas de Fondo (Opcional)</label>
+              <input type="text" id="prod-fondo" class="input-field" placeholder="Ej: Almizcle blanco, Vainilla de Madagascar, Ámbar">
+            </div>
+
+            <!-- Descripciones Dinámicas (Ideal para Combos) -->
+            <div class="form-group">
+              <label>Descripción de los Perfumes del Set</label>
+              <span class="field-hint">Si es un combo, agregá una descripción para cada perfume que incluya.</span>
+              
+              <div id="contenedor-descripciones" style="display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 0.8rem;">
+                <div class="desc-item-box" style="display: flex; gap: 0.5rem; align-items: start;">
+                  <textarea class="input-field desc-input" placeholder="Descripción del Perfume 1..." style="margin-bottom: 0;" required></textarea>
+                </div>
+              </div>
+
+              <button type="button" class="btn-outline" onclick="agregarCampoDescripcion()" style="font-size: 0.78rem; padding: 0.4rem 0.8rem; border-color: var(--c-red); color: var(--c-red);">
+                ➕ Agregar descripción de otro perfume
+              </button>
+            </div>
+
+            <div class="form-group">
+              <label>Fotografías (1 a 5 imágenes)</label>
+              <input type="file" id="prod-imagen" class="input-field" accept="image/*" multiple required onchange="manejarSeleccionArchivos(event, 'crear')">
+              <span class="field-hint">La primera foto será la portada. Podés reordenarlas con las flechas.</span>
+            </div>
+
+            <div id="preview-section-crear" style="display: none;">
+              <p class="preview-header">👇 Ordená las fotos (la 1ª es la portada):</p>
+              <div id="preview-container-crear" class="preview-container"></div>
+            </div>
+
+            <button type="submit" class="btn-primary" id="btn-submit-perfume">Cargar al Catálogo</button>
+          </form>
+        </div>
+
+        <!-- Columna Derecha: Productos Publicados -->
+        <div>
+          <div class="panel-box">
+            <h3>Perfumes Publicados</h3>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Foto</th>
+                    <th>Detalles</th>
+                    <th>Precio</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-productos"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= MODAL PARA EDITAR PERFUME ================= -->
+  <div class="modal-overlay" id="modal-editar">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Editar Perfume</h3>
+        <button class="modal-close" onclick="cerrarModalEditar()">✕</button>
+      </div>
+      <form id="form-editar-perfume" onsubmit="guardarEdicionPerfume(event)">
+        <input type="hidden" id="edit-id">
+
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" id="edit-nombre" class="input-field" required>
+        </div>
+
+        <div class="form-group">
+          <label>Tipo de Perfume</label>
+          <select id="edit-tipo" class="input-field" required>
+            <option value="Diseñador">Diseñador</option>
+            <option value="Árabe">Árabe</option>
+            <option value="Nicho">Nicho / Autor</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Stock Disponible (Cantidad numérica)</label>
+          <input type="number" id="edit-stock" class="input-field" min="0" required>
+        </div>
+
+        <div class="form-group">
+          <label>Familia Olfativa</label>
+          <select id="edit-familia" class="input-field" required>
+            <option value="Cítrico / Acuático">Cítrico / Acuático</option>
+            <option value="Oriental / Especiado">Oriental / Especiado</option>
+            <option value="Amaderado">Amaderado</option>
+            <option value="Floral">Floral</option>
+            <option value="Gourmand">Gourmand</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Género / Destino</label>
+          <select id="edit-genero" class="input-field" required>
+            <option value="Unisex">Unisex</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Femenino">Femenino</option>
+          </select>
+        </div>
+
+        <!-- Épocas del Año (Multiselección Editar) -->
+        <div class="form-group">
+          <label>Épocas del año aptas (Podes marcar varias)</label>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; background: var(--bg-soft); padding: 0.8rem; border-radius: 6px; border: 1px solid var(--c-border); margin-bottom: 0.9rem;">
+            <label style="font-weight: 500; font-size: 0.85rem; display: flex; align-items: center; gap: 0.3rem; text-transform: none; cursor: pointer;">
+              <input type="checkbox" name="epocas-editar" value="Verano"> Verano
+            </label>
+            <label style="font-weight: 500; font-size: 0.85rem; display: flex; align-items: center; gap: 0.3rem; text-transform: none; cursor: pointer;">
+              <input type="checkbox" name="epocas-editar" value="Otoño"> Otoño
+            </label>
+            <label style="font-weight: 500; font-size: 0.85rem; display: flex; align-items: center; gap: 0.3rem; text-transform: none; cursor: pointer;">
+              <input type="checkbox" name="epocas-editar" value="Primavera"> Primavera
+            </label>
+            <label style="font-weight: 500; font-size: 0.85rem; display: flex; align-items: center; gap: 0.3rem; text-transform: none; cursor: pointer;">
+              <input type="checkbox" name="epocas-editar" value="Invierno"> Invierno
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Momento / Ocasión</label>
+          <select id="edit-momento" class="input-field" required>
+            <option value="Versátil">Versátil (Día y Noche)</option>
+            <option value="Día">Día (Fresco / Luminoso)</option>
+            <option value="Noche">Noche (Intenso / Cálido)</option>
+            <option value="Cita / Evento">Cita / Evento Especial</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Precio ($)</label>
+          <input type="number" id="edit-precio" step="0.01" class="input-field" required>
+        </div>
+
+        <label class="checkbox-group">
+          <input type="checkbox" id="edit-hero">
+          <span>🚀 Mostrar en el Carrusel del Hero</span>
+        </label>
+
+        <div class="form-group">
+          <label>Notas de Salida</label>
+          <input type="text" id="edit-salida" class="input-field">
+        </div>
+
+        <div class="form-group">
+          <label>Notas de Corazón</label>
+          <input type="text" id="edit-corazon" class="input-field">
+        </div>
+
+        <div class="form-group">
+          <label>Notas de Fondo</label>
+          <input type="text" id="edit-fondo" class="input-field">
+        </div>
+
+        <!-- Descripciones Dinámicas en Edición -->
+        <div class="form-group">
+          <label>Descripción de los Perfumes del Set</label>
+          <div id="contenedor-descripciones-editar" style="display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 0.8rem;"></div>
+          <button type="button" class="btn-outline" onclick="agregarCampoDescripcionEditar()" style="font-size: 0.78rem; padding: 0.4rem 0.8rem; border-color: var(--c-red); color: var(--c-red);">
+            ➕ Agregar descripción de otro perfume
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label>Gestionar / Reordenar Fotografías</label>
+          <span class="field-hint">Usá las flechas para cambiar el orden o agregá nuevas fotos abajo.</span>
+        </div>
+
+        <div id="preview-section-editar" class="preview-container"></div>
+
+        <div class="form-group">
+          <label>Agregar más fotos (Opcional)</label>
+          <input type="file" id="edit-imagen" class="input-field" accept="image/*" multiple onchange="manejarSeleccionArchivos(event, 'editar')">
+        </div>
+
+        <button type="submit" class="btn-primary" id="btn-save-edit">Guardar Cambios</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="seguridad.js"></script>
+  <script src="admin-panel.js"></script>
+</body>
+</html>
